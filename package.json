@@ -1,0 +1,22 @@
+{
+  "name": "detour-proxy-switcher",
+  "version": "2.0.1",
+  "private": true,
+  "description": "Detour: a Firefox proxy switcher with profiles, include/bypass lists, per-tab and per-container routing.",
+  "author": "SecGrid Labs",
+  "license": "MIT",
+  "homepage": "https://github.com/SecGridLabs/Detour",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SecGridLabs/Detour.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SecGridLabs/Detour/issues"
+  },
+  "scripts": {
+    "test": "node --test tests/unit/*.test.js",
+    "lint": "npx --yes web-ext@8.3.0 lint --source-dir src",
+    "build": "npx --yes web-ext@8.3.0 build --source-dir src --artifacts-dir dist --overwrite-dest",
+    "e2e": "python3 tests/e2e/run_e2e.py --geckodriver \"$GECKODRIVER\""
+  }
+}

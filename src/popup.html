@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="ui.css">
+  <style>
+    body { width: 300px; padding: 14px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    #health { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); }
+    #toggle {
+      width: 100%; padding: 10px; border: 0; border-radius: 8px;
+      font-size: 14px; font-weight: 600; cursor: pointer; color: #fff; background: #868e96;
+    }
+    #toggle.on { background: linear-gradient(135deg, var(--brand), var(--brand-2)); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .grid .wide { grid-column: 1 / -1; }
+    .segmented { display: flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+    .segmented button { flex: 1; padding: 5px 0; border: 0; background: var(--field); cursor: pointer; font-size: 12px; }
+    .segmented button + button { border-left: 1px solid var(--border); }
+    .segmented button[aria-pressed="true"] { background: var(--brand); color: #fff; }
+    .segmented button:disabled { opacity: 0.5; cursor: default; }
+    #status { margin-top: 12px; font-size: 12px; }
+    #count-row { display: flex; justify-content: space-between; align-items: center; margin-top: 2px; }
+    .link { border: 0; background: none; padding: 0; color: var(--brand); cursor: pointer; font-size: 11px; }
+    .note { margin-top: 10px; }
+    .actions { display: flex; gap: 6px; margin-top: 12px; }
+    .actions .btn { flex: 1; padding: 6px 4px; font-size: 12px; }
+    #test-result { margin-top: 8px; font-size: 11px; }
+    #test-result.ok { color: var(--ok); }
+    #test-result.error { color: var(--err); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="icons/on.svg" alt="" width="28" height="28">
+      <div><h1>Detour</h1><p class="tagline">Proxy switcher</p></div>
+    </div>
+    <div id="health" title=""><span class="dot" id="health-dot"></span><span id="health-text">Not checked</span></div>
+  </header>
+
+  <button id="toggle" type="button">Proxy OFF</button>
+
+  <div class="grid">
+    <label class="wide">Proxy profile <select id="profile"></select></label>
+    <label>Apply to
+      <select id="scope">
+        <option value="all">All windows</option>
+        <option value="normal">Normal windows only</option>
+        <option value="private">Private windows only</option>
+      </select>
+    </label>
+    <label>Route
+      <select id="mode">
+        <option value="all">All sites</option>
+        <option value="include">Include list only</option>
+      </select>
+    </label>
+    <label class="wide">This tab
+      <div class="segmented" id="tab-override" role="group" aria-label="This tab">
+        <button type="button" data-value="" aria-pressed="true">Follow switch</button>
+        <button type="button" data-value="proxy" aria-pressed="false">Always proxy</button>
+        <button type="button" data-value="direct" aria-pressed="false">Always direct</button>
+      </div>
+    </label>
+  </div>
+
+  <div id="status">
+    <div id="status-text">Direct connection</div>
+    <div id="count-row" class="muted small"><span id="count-text"></span><button class="link" id="reset-count" type="button">Reset</button></div>
+  </div>
+
+  <div id="private-warning" class="note" hidden>
+    Private windows won't be proxied until you allow <b>Run in Private Windows</b> for Detour in about:addons.
+  </div>
+  <div id="include-warning" class="note" hidden>
+    The include list is empty, so nothing will be proxied. Add sites in Settings.
+  </div>
+  <div id="error-note" class="note error" hidden></div>
+
+  <div class="actions">
+    <button class="btn" id="test" type="button">Test connection</button>
+    <button class="btn" id="ca" type="button" hidden>CA certificate</button>
+    <button class="btn" id="settings" type="button">Settings</button>
+  </div>
+  <div id="test-result" role="status"></div>
+
+  <script src="lib/core.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+{
+  "manifest_version": 2,
+  "name": "Detour — Proxy Switcher",
+  "short_name": "Detour",
+  "version": "2.0.1",
+  "description": "Send Firefox traffic on a detour through an HTTP or SOCKS proxy with one click: profiles, include/bypass lists, per-tab and per-container routing.",
+  "author": "SecGrid Labs",
+  "homepage_url": "https://github.com/SecGridLabs/Detour",
+  "icons": {
+    "48": "icons/on.svg",
+    "96": "icons/on.svg",
+    "128": "icons/on.svg"
+  },
+  "permissions": [
+    "proxy",
+    "storage",
+    "webRequest",
+    "webRequestBlocking",
+    "menus",
+    "contextualIdentities",
+    "cookies",
+    "notifications",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": ["lib/core.js", "background.js"]
+  },
+  "browser_action": {
+    "default_title": "Detour: OFF",
+    "default_icon": "icons/off.svg",
+    "default_popup": "popup.html"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "toggle-proxy": {
+      "suggested_key": { "default": "Alt+Shift+D" },
+      "description": "Turn the proxy on or off"
+    }
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "detour@proxy-switcher",
+      "strict_min_version": "115.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}
