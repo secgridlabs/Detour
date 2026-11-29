@@ -270,7 +270,7 @@ Detour collects nothing and sends nothing anywhere. Settings stay in your Firefo
 
 ## Development
 
-Requirements: Firefox, Node.js 18+ (unit tests, lint and build), Python 3.9+ (browser tests).
+Requirements: Firefox, Node.js 20+ (unit tests, lint and build), Python 3.9+ (browser tests).
 
 ```sh
 npm test          # unit tests (node:test, no dependencies)

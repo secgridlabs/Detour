@@ -9,7 +9,7 @@ Detour has **no runtime dependencies and no build step**. The `src/` folder is t
 Requirements:
 
 - Firefox (115 or newer)
-- Node.js 18+ — unit tests, lint and packaging
+- Node.js 20+ — unit tests, lint and packaging
 - Python 3.9+ — end-to-end tests only
 
 ```sh
