@@ -4,7 +4,9 @@ Detour sends Firefox traffic on a detour through a proxy with one click: an inte
 
 Version 2.0.1 · Firefox 115+ (including ESR) · Manifest V2 · no data collection
 
-Source, issues and releases: **[github.com/SecGridLabs/Detour](https://github.com/SecGridLabs/Detour)**
+**[→ Install from Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/detour-proxy-switcher/)**
+
+Source, issues and releases: [github.com/SecGridLabs/Detour](https://github.com/SecGridLabs/Detour)
 
 ![Detour popup: one-click switch, proxy profile, window scope, route and per-tab control](docs/screenshots/popup.jpg)
 
@@ -32,22 +34,19 @@ Source, issues and releases: **[github.com/SecGridLabs/Detour](https://github.co
 
 ## Install
 
-**For development or personal use (temporary, until Firefox restarts)**
-
-1. Open `about:debugging#/runtime/this-firefox`.
-2. Click **Load Temporary Add-on…** and pick `src/manifest.json` (or the zip that `npm run build` writes to `dist/`).
-
-**Permanently**
-
-Regular Firefox only installs signed add-ons. Either:
-
-- Submit `dist/detour_proxy_switcher-2.0.1.zip` to [addons.mozilla.org](https://addons.mozilla.org/developers/) as an **unlisted** add-on. Mozilla signs it and you get an installable `.xpi`. See [Releasing](#releasing).
-- Or use Firefox Developer Edition / Nightly, set `xpinstall.signatures.required` to `false` in `about:config`, and install the zip from `about:addons` → gear → **Install Add-on From File…**.
+**[Install from Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/detour-proxy-switcher/)** — reviewed and signed by Mozilla, and it updates itself.
 
 **Recommended after installing**
 
 - `about:addons` → Detour → **Run in Private Windows: Allow**. Needed if you want private windows proxied.
 - For HTTPS interception, install your proxy's CA certificate in Firefox. Detour can open the certificate page for you (see [CA certificate helper](#ca-certificate-helper)).
+
+**From source (development)**
+
+1. Open `about:debugging#/runtime/this-firefox`.
+2. Click **Load Temporary Add-on…** and pick `src/manifest.json` (or the zip that `npm run build` writes to `dist/`).
+
+Firefox removes a temporary add-on when it closes, along with its settings.
 
 ## Quick start
 
@@ -320,8 +319,9 @@ Last verified run: Firefox 160.0.1 on macOS (arm64). Unit 43/43, lint 0 errors, 
 
 1. Bump `version` in `src/manifest.json` and `package.json`; add a [CHANGELOG.md](CHANGELOG.md) entry.
 2. `npm test && npm run lint && npm run build`, then run the end-to-end suite with `--addon dist/<zip>`.
-3. Sign it: upload the zip at addons.mozilla.org → Developer Hub → **Submit a New Add-on** → "On your own" (unlisted). Or use `npx --yes web-ext@8.3.0 sign --channel unlisted --source-dir src` with your AMO API key and secret.
+3. Upload the zip as a new version of the [listed add-on](https://addons.mozilla.org/en-US/firefox/addon/detour-proxy-switcher/): addons.mozilla.org → Developer Hub → Detour → **Upload New Version**. Mozilla reviews and signs it, and existing users update automatically.
 4. The add-on ID is `detour@proxy-switcher`. Keep it unchanged across releases, or Firefox treats the new version as a different add-on and settings are lost.
+5. Tag the release on GitHub and attach the signed `.xpi`.
 
 No minified or generated code ships in the package, so AMO reviewers don't need source uploads.
 
